@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Aikosha</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        #space {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: radial-gradient(circle at center, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%);
+        }
+
+        .glass-box {
+            width: 85%;
+            max-width: 650px;
+            max-height: 80vh;
+            padding: 40px;
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 1);
+            overflow-y: auto;
+            display: none;
+            scrollbar-width: none;
+        }
+
+        .glass-box::-webkit-scrollbar { display: none; }
+
+        .line {
+            margin-bottom: 25px;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1.5s ease;
+        }
+
+        .line.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ИСПРАВЛЕННЫЙ ЦВЕТ ТУТ */
+        .highlight {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            font-weight: 600;
+        }
+
+        .btn-start {
+            background: none;
+            border: 1px solid #fff;
+            color: #fff;
+            padding: 15px 40px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            transition: 0.5s;
+            z-index: 20;
+        }
+
+        .btn-start:hover {
+            background: #fff;
+            color: #000;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+        }
+
+        .heart { color: #ff4d6d; animation: pulse 1.5s infinite; display: inline-block; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+    </style>
+</head>
+<body>
+
+    <canvas id="space"></canvas>
+
+    <div class="main-container">
+        <div id="start-screen">
+            <button class="btn-start" onclick="launch()">ОТКРЫТЬ СООБЩЕНИЕ</button>
+        </div>
+
+        <div class="glass-box" id="box">
+            <div id="text-content"></div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('space');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            stars = [];
+            for (let i = 0; i < 200; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 1.5,
+                    speed: Math.random() * 0.5
+                });
+            }
+        }
+
+        function drawStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#fff';
+            stars.forEach(star => {
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                ctx.fill();
+                star.y += star.speed;
+                if (star.y > canvas.height) star.y = 0;
+            });
+            requestAnimationFrame(drawStars);
+        }
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+        drawStars();
+
+        const message = [
+            "Дорогая Айкоша, <span class='heart'>♥</span>",
+            "Я долго думала, как подобрать нужные слова, и поняла, что никакое письмо не сможет полностью передать то, что у меня на душе. Но я должна это сказать.",
+            "Кто бы мог подумать, что наше знакомство на <span class='highlight'>боксе</span> станет для меня началом такой важной главы?",
+            "Мы пришли туда тренироваться, наносить удары и становиться сильнее, но в итоге я нашла там не просто подругу, а самого важного человека в моей жизни.",
+            "Ты стала моей опорой вне ринга. С тобой я поняла, что <span class='highlight'>настоящая сила — это не про кулаки</span>, а про поддержку и тепло.",
+            "Сейчас нам приходится прощаться, и от этого невыносимо грустно.",
+            "Но я хочу, чтобы ты знала две вещи:",
+            "• <span class='highlight'>Я никогда от тебя не откажусь.</span> В моем сердце ты всегда на первом месте.",
+            "• <span class='highlight'>Я никогда тебя не забуду.</span> Каждый момент смеха — это сокровище.",
+            "Ты — часть меня, и это навсегда. Спасибо тебе за всё.",
+            "Береги себя. Я всегда рядом, даже если сейчас это не так заметно.",
+            "<br><span style='opacity: 0.5; font-size: 0.9rem;'>Дияс стал причиной нашей дружбы 🤣😔</span>",
+            "<br><span class='highlight' style='font-size: 1.3rem; color: #fff;'>С любовью, Джамиля 💋❤️</span>"
+        ];
+
+        function launch() {
+            document.getElementById('start-screen').style.display = 'none';
+            const box = document.getElementById('box');
+            box.style.display = 'block';
+
+            let i = 0;
+            function addLine() {
+                if (i < message.length) {
+                    const div = document.createElement('div');
+                    div.className = 'line';
+                    div.innerHTML = message[i];
+                    document.getElementById('text-content').appendChild(div);
+
+                    setTimeout(() => {
+                        div.classList.add('visible');
+                        box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
+                    }, 100);
+
+                    i++;
+                    setTimeout(addLine, 1800);
+                }
+            }
+            addLine();
+        }
+    </script>
+</body>
+</html>
